@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">العوني للترجمة</string>
+    <string name="app_name_arabic">العوني للترجمة</string>
+    <string name="app_tagline">ترجمة عصبية فورية دون إنترنت وعبر الإنترنت</string>
+    <string name="nav_translate">ترجمة</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_models">النماذج</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="action_translate">ترجمة</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_share_whatsapp">مشاركة عبر واتساب</string>
+    <string name="action_speak">نطق</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_favorite">مفضلة</string>
+    <string name="action_swap_languages">تبديل اللغات</string>
+    <string name="quick_translate_title">الترجمة السريعة — العوني</string>
+    <string name="process_text_label">ترجمة عبر العوني</string>
+    <string name="bubble_notification_channel">فقاعة الترجمة العائمة</string>
+    <string name="bubble_notification_title">فقاعة العوني للترجمة نشطة</string>
+    <string name="bubble_notification_body">اضغط على الفقاعة العائمة في أي وقت لترجمة النصوص.</string>
+    <string name="lens_settings_title">إعدادات عدسة الترجمة العائمة</string>
+    <string name="lens_notification_channel">عدسة الترجمة العائمة</string>
+    <string name="lens_notification_title">عدسة العوني للترجمة نشطة</string>
+    <string name="lens_notification_body">اسحب العدسة الدائرية فوق أي رسالة لترجمتها فوراً في مكانها دون التقاط الشاشة.</string>
+    <string name="accessibility_service_label">عدسة العوني للترجمة</string>
+    <string name="accessibility_service_description">تتيح لعدسة العوني العائمة قراءة النص الظاهر مباشرة تحت العدسة عند سحبها فوق رسائل واتساب أو التطبيقات الأخرى لترجمته في مكانه، دون تصوير الشاشة أو تخزين المحادثات.</string>
+</resources>

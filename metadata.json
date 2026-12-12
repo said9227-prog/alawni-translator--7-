@@ -1,0 +1,6 @@
+{
+  "name": "Alawni Translator",
+  "description": "Offline and online Arabic, English, and Indonesian translation app with SQLite history, WhatsApp sharing, TTS, and RTL support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Alawni Translator</string>
+    <string name="app_name_arabic">العوني للترجمة</string>
+    <string name="app_tagline">Offline &amp; Online Neural Translation</string>
+    <string name="nav_translate">Translate</string>
+    <string name="nav_history">History</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_models">Models</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_translate">Translate</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_share_whatsapp">Share to WhatsApp</string>
+    <string name="action_speak">Speak</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_favorite">Favorite</string>
+    <string name="action_swap_languages">Swap languages</string>
+    <string name="quick_translate_title">Alawni Quick Translate</string>
+    <string name="process_text_label">Translate with Alawni</string>
+    <string name="bubble_notification_channel">Floating Translation Bubble</string>
+    <string name="bubble_notification_title">Alawni Quick Bubble Active</string>
+    <string name="bubble_notification_body">Tap the floating bubble anytime to translate copied or selected text.</string>
+    <string name="lens_settings_title">Floating Lens Settings</string>
+    <string name="lens_notification_channel">Floating Translation Lens</string>
+    <string name="lens_notification_title">Alawni Translation Lens Active</string>
+    <string name="lens_notification_body">Drag the floating lens over any message to translate instantly in-place.</string>
+    <string name="accessibility_service_label">Alawni Translation Lens</string>
+    <string name="accessibility_service_description">Allows the Alawni floating circular lens to read only the visible text directly beneath the lens when you drag it over WhatsApp or other apps, without taking screenshots or storing messages.</string>
+</resources>

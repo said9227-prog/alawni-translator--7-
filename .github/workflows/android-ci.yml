@@ -1,0 +1,163 @@
+name: Alawni Translator Android APK
+
+on:
+  push:
+    branches: [main, master]
+
+  pull_request:
+    branches: [main, master]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alawni-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build and test Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      CI: true
+      HAS_RELEASE_SIGNING: ${{ secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' && secrets.KEYSTORE_PATH != '' }}
+
+    steps:
+
+      # 1. تحميل المشروع
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. إعداد Java 21
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # 3. إعداد Android SDK و NDK و CMake
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools ndk;27.3.13750724 cmake;3.22.1
+
+      # 4. إعداد Gradle
+      - name: Configure Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      # 5. التحقق من بيئة البناء
+      - name: Verify build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          java -version
+
+          chmod +x ./gradlew
+
+          test -f settings.gradle.kts -o -f settings.gradle
+
+          test -f app/build.gradle.kts -o -f app/build.gradle
+
+          ./gradlew --version
+
+      # 6. إنشاء مفتاح Debug تلقائياً
+      - name: Prepare debug signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -s debug.keystore ]; then
+            keytool -genkeypair -noprompt -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA -keysize 2048 -validity 10000
+          fi
+
+          test -s debug.keystore
+
+      # 7. تشغيل اختبارات الوحدة
+      - name: Run unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+
+          ./gradlew --no-daemon --stacktrace --warning-mode all \
+          :app:testDebugUnitTest 2>&1 | tee build-test.log
+
+      # 8. بناء APK
+      - name: Build Debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+
+          ./gradlew --no-daemon --stacktrace --warning-mode all \
+          :app:assembleDebug 2>&1 | tee build-debug.log
+
+      # 9. التأكد من إنشاء APK
+      - name: Verify Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+
+          test -s "$APK"
+
+          ls -lh "$APK"
+
+          sha256sum "$APK" | tee apk-sha256.txt
+
+          echo "## Debug APK" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "APK generated successfully: $APK" >> "$GITHUB_STEP_SUMMARY"
+
+      # 10. بناء Release إذا توفرت بيانات التوقيع
+      - name: Build signed Release APK (optional)
+        if: ${{ env.HAS_RELEASE_SIGNING == 'true' }}
+        shell: bash
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+
+          ./gradlew --no-daemon --stacktrace --warning-mode all \
+          :app:assembleRelease 2>&1 | tee build-release.log
+
+      # 11. رفع ملفات APK
+      - name: Upload APK files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alawni-translator-apk
+          path: |
+            app/build/outputs/apk/**/*.apk
+            apk-sha256.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      # 12. حفظ سجلات البناء والتقارير
+      - name: Upload build logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alawni-translator-build-logs
+          path: |
+            build-test.log
+            build-debug.log
+            build-release.log
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: warn
+          retention-days: 14

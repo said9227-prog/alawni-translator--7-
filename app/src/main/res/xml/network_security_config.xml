@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Public cleartext HTTP is blocked in Kotlin by LibreTranslateClient & ArgosModelRepository;
+         cleartext is permitted at OS layer only so self-hosted LAN IP LibreTranslate servers (e.g. 192.168.x.x) work. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
